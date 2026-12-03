@@ -107,3 +107,32 @@ def hill_climb(cipher: str, scorer, rng: random.Random) -> tuple[list[str], floa
         )
 
     return best_overall_map, best_overall_score
+
+def encryption_key_from_decryption_map(decrypt_map: list[str]) -> str:
+    # Invert cipher->plain map into required plain->cipher key format
+    encrypt_map = [""] * 26
+    for cipher_letter, plain_letter in zip(ALPHABET, decrypt_map):
+        encrypt_map[ord(plain_letter) - ord("A")] = cipher_letter
+    return "".join(encrypt_map)
+
+
+def main() -> None:
+    cipher = CIPHERTEXT_FILE.read_text(encoding="utf-8")
+    scorer = load_scorer()
+    rng = random.Random(20261017)  # Fixed seed makes the run repeatable.
+
+    decrypt_map, best_score = hill_climb(cipher, scorer, rng)
+    plaintext = decrypt(cipher, decrypt_map)
+    encryption_key = encryption_key_from_decryption_map(decrypt_map)
+
+    PLAINTEXT_FILE.write_text(plaintext, encoding="utf-8")
+    KEY_FILE.write_text(encryption_key + "\n", encoding="ascii")
+
+    print(f"\nBest quadgram score: {best_score:.2f}")
+    print(f"Encryption key:      {encryption_key}")
+    print(f"Key saved to:        {KEY_FILE}")
+    print(f"Decryption saved to: {PLAINTEXT_FILE}")
+
+
+if __name__ == "__main__":
+    main()
