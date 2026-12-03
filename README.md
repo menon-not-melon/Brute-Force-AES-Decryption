@@ -91,7 +91,3 @@ The random number generator is seeded for reproducible results.
 ## Educational use
 
 This project is intended for authorized lab work and study of brute-force cryptanalysis. AES-128 with a full random key should not be treated as practically brute-forceable; this exercise intentionally restricts the unknown key prefix to only 16 bits.
-
-## License
-
-This project is licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE) for details.
